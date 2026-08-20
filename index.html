@@ -246,6 +246,11 @@
   .section-tight{padding:88px 0;}
   .section-head{max-width:660px; margin-bottom:60px;}
   .section-head h2{font-size:clamp(32px,4.2vw,50px); margin-top:14px; color:var(--cream); line-height:1.15;}
+  .tl-head .hook-title, h2.hook-title{
+    font-family:'Inter',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-0.01em;
+    font-size:clamp(32px,4.8vw,58px); line-height:1.06; color:var(--cream); margin-top:14px;
+  }
+  .hook-title em{font-style:normal; color:var(--brass);}
   .section-head h2 em{font-style:italic; color:var(--brass-bright); font-weight:400;}
   .section-head p{margin-top:16px; color:var(--muted); font-size:16px; font-weight:300; max-width:540px;}
 
@@ -283,6 +288,8 @@
   .v-split{display:grid; grid-template-columns:1.3fr 1fr; min-height:420px; margin-bottom:1px; background:var(--panel);}
   .v-split-img{overflow:hidden;}
   .v-split-img img{width:100%; height:100%; object-fit:cover; object-position:center 25%; filter:saturate(1.15) contrast(1.03);}
+  .v-split-signature .v-split-img{background:#000; display:flex; align-items:center;}
+  .v-split-signature .v-split-img img{object-fit:contain; filter:none; padding:20px;}
   .v-split-copy{padding:48px 44px; display:flex; flex-direction:column; justify-content:center; gap:2px;}
   .v-split-copy .vnum{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--brass-bright); letter-spacing:.1em; margin-bottom:12px; display:block;}
   .v-split-copy h3{font-size:clamp(26px,3vw,36px); color:var(--cream); line-height:1.1;}
@@ -363,6 +370,7 @@
   .tl-row > .tt{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--brass); display:flex; align-items:center; gap:8px;}
   .tl-row > .tt::before{content:"●"; font-size:8px; color:var(--brass);}
   .tl-row .tl-img{width:100%; max-width:520px; height:320px; overflow:hidden; border:1px solid var(--line-strong); margin-top:4px;}
+  .tl-row .tl-img-tall{height:420px;}
   .tl-row .tl-img img{width:100%; height:100%; object-fit:cover; filter:saturate(1.2) contrast(1.05);}
   .tl-row .tl-img-logo{background:#000;}
   .tl-row .tl-img-logo img{object-fit:contain; filter:none; padding:18px;}
@@ -378,18 +386,20 @@
     .tl-row-mark .ty{font-size:40px;}
     .tl-row .tl-img{height:240px;}
   }
-  .tl-more-cta{margin-top:56px; display:flex; justify-content:center;}
+  .tl-more-cta{margin-top:64px; display:flex; justify-content:center;}
   .tl-more-link{
-    display:inline-flex; align-items:center; gap:16px; padding:14px 28px 14px 14px;
-    border:1px solid var(--line-strong); border-radius:100px; transition:border-color .3s ease, background .3s ease, transform .3s ease;
+    display:inline-flex; align-items:center; gap:22px; padding:20px 40px 20px 20px;
+    border:2px solid var(--line-strong); border-radius:100px; transition:border-color .3s ease, background .3s ease, transform .3s ease;
+    background:var(--panel-2);
   }
-  .tl-more-link:hover{border-color:var(--brass); background:var(--panel-2); transform:translateY(-2px);}
+  .tl-more-link:hover{border-color:var(--brass); background:var(--panel); transform:translateY(-3px) scale(1.02);}
   .tl-more-badge{
-    width:44px; height:44px; border-radius:50%; background:var(--brass); color:var(--ink);
+    width:60px; height:60px; border-radius:50%; background:var(--brass); color:var(--ink);
     display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform .35s cubic-bezier(.16,.8,.3,1);
   }
-  .tl-more-link:hover .tl-more-badge{transform:rotate(-8deg) scale(1.08);}
-  .tl-more-text{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--cream);}
+  .tl-more-badge svg{width:26px; height:26px;}
+  .tl-more-link:hover .tl-more-badge{transform:rotate(-8deg) scale(1.1);}
+  .tl-more-text{font-family:'Inter',sans-serif; font-weight:700; font-size:19px; letter-spacing:-0.005em; color:var(--cream);}
   @media (max-width:820px){ .tl-more-cta{padding-left:0;} }
 
   /* ============ TIMELINE MODAL ============ */
@@ -444,6 +454,16 @@
   /* ============ PUBLISHING ============ */
   .publishing{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .pub-partnership{margin-bottom:44px; border:1px solid var(--line); overflow:hidden;}
+  .pub-books-teaser{margin-bottom:40px;}
+  .pub-books-row{display:flex; gap:14px; overflow-x:auto; padding-bottom:6px;}
+  .pub-books-row img{
+    height:180px; width:auto; flex:0 0 auto; border:1px solid var(--line-strong);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .pub-books-row img:hover{transform:translateY(-6px); box-shadow:0 20px 40px -10px rgba(0,0,0,0.6);}
+  .pub-books-note{margin-top:18px; font-size:13px; color:var(--muted); font-family:'JetBrains Mono',monospace;}
+  .pub-teaser-cta{margin-top:8px;}
+  @media (max-width:600px){ .pub-books-row img{height:140px;} }
   .pub-partnership img{width:100%; height:auto; display:block;}
   .pub-badges{display:flex; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:1px;}
   .pub-badge{flex:1; background:var(--panel-2); padding:22px 24px; display:flex; align-items:center; gap:16px;}
@@ -480,8 +500,12 @@
   .awards-row a:hover{color:var(--brass-bright); border-color:var(--brass);}
 
   /* ============ PRESS WORDMARK WALL ============ */
-  .press-wall-section{padding:70px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel);}
-  .press-wall{display:flex; flex-wrap:wrap; align-items:center; gap:22px 40px; margin-top:26px; max-width:1100px;}
+  .press-wall-section{padding:70px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel); overflow:hidden;}
+  .press-wall-section .wrap{margin-bottom:30px;}
+  .press-marquee-row{overflow:hidden; padding:14px 0;}
+  .press-marquee-track{display:flex; gap:56px; width:max-content; animation:marquee linear infinite;}
+  .press-marquee-reverse{animation-direction:reverse;}
+  .press-marquee-row:hover .press-marquee-track{animation-play-state:paused;}
   .pw{color:var(--cream); opacity:.85; transition:opacity .25s ease, color .25s ease, transform .25s ease; display:inline-block;}
   .pw:hover{opacity:1; color:var(--brass-bright); transform:translateY(-2px);}
   .pw-forbes{font-family:'Fraunces',serif; font-weight:600; font-size:25px; letter-spacing:-0.01em;}
@@ -663,27 +687,14 @@
         <a href="https://www.leapacademy.com/podcast" target="_blank" rel="noopener" class="vlink u-link">Hear the show →</a>
       </div>
     </div>
-  </div>
 
-  <div class="wrap">
-    <div class="v-list rv-stagger rv">
-      <div class="v-row" style="--i:0">
-        <span class="rnum">03</span>
-        <div><h3>Leap Signature Publishing</h3><p>An imprint for leaders' books, built with Forefront Books and distributed by Simon &amp; Schuster. Live now.</p></div>
+    <div class="v-split v-split-signature rv">
+      <div class="v-split-img"><img src="images/leap-signature-partnership.jpg" alt="Leap Signature — an imprint of Forefront Books, distributed by Simon & Schuster"></div>
+      <div class="v-split-copy">
+        <span class="vnum">03 — Publishing</span>
+        <h3>Leap Signature Publishing</h3>
+        <p>An imprint for leaders' books, leveraging the Leap Academy marketing and authority platforms, built with Forefront Books and distributed by Simon &amp; Schuster. Live now.</p>
         <a href="publishing.html#top" class="vlink u-link">Explore Leap Signature →</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap-wide">
-    <div class="v-feature v-feature-golan rv">
-      <div class="v-feature-inner">
-        <div>
-          <span class="vnum">04 — Capital</span>
-          <h3>Golan Ventures</h3>
-          <p>Personal and fund-based investor in 100+ startups, several past a $1B valuation — plus growth advisory and board seats.</p>
-        </div>
-        <a href="https://www.golanventures.com" target="_blank" rel="noopener" class="vlink u-link">Visit Golan Ventures →</a>
       </div>
     </div>
   </div>
@@ -694,7 +705,7 @@
     <div class="tl-head rv">
       <div class="section-head" style="margin-bottom:0;">
         <span class="eyebrow">Flight Log</span>
-        <h2>This is my journey of reinvention &amp; leaping.</h2>
+        <h2 class="hook-title">FROM THE AIR FORCE <em>TO THE BOARDROOM.</em></h2>
       </div>
     </div>
 
@@ -707,7 +718,7 @@
       </div>
 
       <div class="tl-rows" id="tlRows">
-        <div class="tl-row rv"><div class="tl-row-mark"><span class="ty">1975</span><span class="tl-dot"></span></div><span class="tt">Salt Lake City → Israel</span><div class="tl-img"><img src="images/childhood.jpg" alt="Ilana as a young child with her mother in the snow"></div><div class="tl-row-text"><h3>Born</h3><p>Born in Salt Lake City, Utah, then raised in Israel — the only daughter to two loving parents.</p></div></div>
+        <div class="tl-row rv"><div class="tl-row-mark"><span class="ty">1975</span><span class="tl-dot"></span></div><span class="tt">Salt Lake City → Israel</span><div class="tl-img tl-img-tall"><img src="images/childhood.jpg" alt="Ilana as a young child with her mother in the snow"></div><div class="tl-row-text"><h3>Born</h3><p>Born in Salt Lake City, Utah, then raised in Israel — the only daughter to two loving parents.</p></div></div>
 
         <div class="tl-row rv"><div class="tl-row-mark"><span class="ty">1991</span><span class="tl-dot"></span></div><span class="tt">Israel</span><div class="tl-img"><img src="images/gasmask.jpg" alt="Young Ilana wearing a gas mask during wartime in Israel"></div><div class="tl-row-text"><h3>War, and a lesson in resilience</h3><p>Her parents divorced the same year war broke out. Hours in sealed rooms with gas masks made for a harsh teenage chapter — and an early education in staying steady under pressure.</p></div></div>
 
@@ -803,43 +814,22 @@
       <img src="images/leap-signature-partnership.jpg" alt="Leap Signature — an imprint of Forefront Books, distributed by Simon & Schuster">
     </div>
 
-    <div class="pub-badges rv">
-      <div class="pub-badge"><span class="pnum">100%</span><span class="plbl">IP &amp; rights retained by the author</span></div>
-      <div class="pub-badge"><span class="pnum">✓</span><span class="plbl">Bestseller-list eligible (NYT, WSJ, USA Today)</span></div>
-      <div class="pub-badge"><span class="pnum">✓</span><span class="plbl">Ilana's podcast, media &amp; network behind every launch</span></div>
+    <div class="pub-books-teaser rv">
+      <div class="pub-books-row">
+        <img src="images/books/great-reset.jpg" alt="The Great Reset by Glenn Beck">
+        <img src="images/books/why-did-i-come.jpg" alt="Why Did I Come Into This Room? by Joan Lunden">
+        <img src="images/books/16-laws.jpg" alt="The 16 Undeniable Laws of Communication by John C. Maxwell">
+        <img src="images/books/high-road.jpg" alt="High Road Leadership by John C. Maxwell">
+        <img src="images/books/game-changer.jpg" alt="Game Changer by Harold Hamm">
+        <img src="images/books/nine-figure.jpg" alt="Nine Figure Mindset by Brandon Dawson">
+        <img src="images/books/perfect-10.jpg" alt="The Perfect 10 by Dave Liniger">
+      </div>
+      <p class="pub-books-note">15 New York Times bestsellers to date. **Collaboration with Forefront Books.</p>
     </div>
 
-    <div class="pub-cards rv-stagger rv">
-      <div class="pub-card2" style="--i:0; --accent:#DBFE01;">
-        <div class="pub-card2-icon" style="background:#DBFE01;">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M4 4.5C6 3.5 9 3.5 12 5c3-1.5 6-1.5 8-.5v15c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5Z"/><path d="M12 5v15"/></svg>
-        </div>
-        <h3>Traditional-grade production</h3>
-        <p>Full editorial, cover design, print and eBook production — managed end-to-end by Forefront's team.</p>
-      </div>
-      <div class="pub-card2" style="--i:1; --accent:#5FD4E3;">
-        <div class="pub-card2-icon" style="background:#5FD4E3;">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0A0A0A" stroke-width="1.8"><rect x="2" y="7" width="15" height="11" rx="1"/><path d="M17 10h3l2 3v5h-5"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
-        </div>
-        <h3>Real retail distribution</h3>
-        <p>Stocked through Simon &amp; Schuster's own sales team — bookstores, airports, and major national retailers.</p>
-      </div>
-      <div class="pub-card2" style="--i:2; --accent:#FF8B6B;">
-        <div class="pub-card2-icon" style="background:#FF8B6B;">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M3 11v2a2 2 0 002 2h1l4 4V5L6 9H5a2 2 0 00-2 2Z"/><path d="M15 8a4 4 0 010 8M18 5a8 8 0 010 14"/></svg>
-        </div>
-        <h3>Leap's platform, built in</h3>
-        <p>A podcast spotlight alongside guests like Richard Branson and Gary Vaynerchuk, a launch into the Leap Academy community, and speaking pathways after the book ships.</p>
-      </div>
+    <div class="pub-teaser-cta rv">
+      <a href="publishing.html#top" class="btn btn-primary">Explore Leap Signature →</a>
     </div>
-
-    <div class="pub-stats rv-stagger rv">
-      <div class="pstat" style="--i:0"><div class="pnum2">15</div><div class="plbl2">NYT bestsellers from Forefront Books to date</div></div>
-      <div class="pstat" style="--i:1"><div class="pnum2">$80M</div><div class="plbl2">Value created through client results</div></div>
-      <div class="pstat" style="--i:2"><div class="pnum2">100+</div><div class="plbl2">Companies Ilana has personally backed</div></div>
-      <div class="pstat" style="--i:3"><div class="pnum2">$29.5M</div><div class="plbl2">Venture capital raised by Leap clients</div></div>
-    </div>
-    <p class="pub-note">Forefront authors include Glenn Beck, Joan Lunden, John C. Maxwell, Harold Hamm, Brandon Dawson, and Dave Liniger.</p>
   </div>
 </section>
 
@@ -881,26 +871,17 @@
 <section class="press-wall-section">
   <div class="wrap">
     <span class="eyebrow">As Seen In</span>
-    <div class="press-wall rv">
-      <a href="https://www.forbes.com/sites/whitneyjohnson/2017/02/28/if-you-think-its-impossible-talk-to-this-former-f-16-flight-instructor/" target="_blank" rel="noopener" class="pw pw-forbes">Forbes</a>
-      <a href="https://www.entrepreneur.com/author/ilana-golan" target="_blank" rel="noopener" class="pw pw-entrepreneur">ENTREPRENEUR</a>
-      <a href="https://finance.yahoo.com/news/leapcon-2026-returns-silicon-valleys-135300698.html" target="_blank" rel="noopener" class="pw pw-yahoo">Yahoo Finance</a>
-      <a href="https://www.marketwatch.com/press-release/leapcon-2026-returns-with-silicon-valley-s-top-innovators-in-san-jose-for-a-three-day-career-reinvention-leadership-conference-145a8b5f" target="_blank" rel="noopener" class="pw pw-marketwatch">MarketWatch</a>
-      <a href="https://techcrunch.com/2017/06/25/techcrunch-tel-aviv-pitch-off-here-are-your-judges/" target="_blank" rel="noopener" class="pw pw-techcrunch">techcrunch</a>
-      <a href="https://www.bizjournals.com/bizwomen/news/profiles-strategies/2026/04/strategies-reinvention-portfolio-career-era.html" target="_blank" rel="noopener" class="pw pw-bizjournals">Business Journals</a>
-      <a href="https://www.benzinga.com/partner/general/25/01/43013519/the-art-of-leaping-how-to-strategically-reinvent-your-career-with-ilana-golan-and-leap-academy" target="_blank" rel="noopener" class="pw pw-benzinga">Benzinga</a>
-      <a href="https://www.techtimes.com/articles/308957/20250106/disrupting-status-quo-how-leap-academy-redefining-professional-education.htm" target="_blank" rel="noopener" class="pw pw-techtimes">TECH TIMES</a>
-      <a href="https://hauteliving.com/2024/10/breaking-the-age-barrier-leap-academys-formula-for-conquering-ageism-in-the-job-market/758543/" target="_blank" rel="noopener" class="pw pw-haute">Haute Living</a>
-      <a href="https://www.calcalistech.com/ctechnews/article/bjrupps2kl" target="_blank" rel="noopener" class="pw pw-calcalist">CalcalisTech</a>
-      <a href="https://podcasts.apple.com/mr/podcast/why-reinvention-defines-success-with-ilana-golan/id1483081827" target="_blank" rel="noopener" class="pw pw-remarkable">Remarkable People</a>
-      <a href="https://podcasts.apple.com/zw/podcast/226-reinvent-yourself-turning-uncertainty-into-opportunity/id1494989268" target="_blank" rel="noopener" class="pw pw-tfts">Think Fast Talk Smart</a>
-      <a href="https://open.spotify.com/episode/5wOv1XbuwuZpuNOzQT541N" target="_blank" rel="noopener" class="pw pw-eof">Entrepreneurs on Fire</a>
-      <a href="https://youtu.be/pwKsNt9s_GM" target="_blank" rel="noopener" class="pw pw-success">Success Story</a>
-      <a href="https://podcasts.apple.com/us/podcast/672-how-to-build-a-portfolio-career-w-ilana-golan/id1440355498" target="_blank" rel="noopener" class="pw pw-earn">Earn &amp; Invest</a>
-      <a href="https://youtu.be/0fasCKbWEr4" target="_blank" rel="noopener" class="pw pw-superwomen">Super Women</a>
-      <a href="https://blogs.timesofisrael.com/five-questions-with-ilana-golan-entrepreneur-and-mentor/" target="_blank" rel="noopener" class="pw pw-toi">Times of Israel</a>
-      <a href="https://www.inman.com/2016/10/06/using-data-understand-audience-tell-better-stories/" target="_blank" rel="noopener" class="pw pw-inman">Inman</a>
-      <a href="https://community.thriveglobal.com/ilana-golan-s-journey-to-the-finish-line/" target="_blank" rel="noopener" class="pw pw-thrive">Thrive Global</a>
+  </div>
+  <div class="press-marquee-row">
+    <div class="press-marquee-track" style="animation-duration:36s;">
+      <span class="pw pw-forbes">Forbes</span><span class="pw pw-entrepreneur">ENTREPRENEUR</span><span class="pw pw-yahoo">Yahoo Finance</span><span class="pw pw-marketwatch">MarketWatch</span><span class="pw pw-techcrunch">techcrunch</span><span class="pw pw-bizjournals">Business Journals</span><span class="pw pw-benzinga">Benzinga</span><span class="pw pw-techtimes">TECH TIMES</span><span class="pw pw-haute">Haute Living</span><span class="pw pw-calcalist">CalcalisTech</span>
+      <span class="pw pw-forbes">Forbes</span><span class="pw pw-entrepreneur">ENTREPRENEUR</span><span class="pw pw-yahoo">Yahoo Finance</span><span class="pw pw-marketwatch">MarketWatch</span><span class="pw pw-techcrunch">techcrunch</span><span class="pw pw-bizjournals">Business Journals</span><span class="pw pw-benzinga">Benzinga</span><span class="pw pw-techtimes">TECH TIMES</span><span class="pw pw-haute">Haute Living</span><span class="pw pw-calcalist">CalcalisTech</span>
+    </div>
+  </div>
+  <div class="press-marquee-row">
+    <div class="press-marquee-track press-marquee-reverse" style="animation-duration:34s;">
+      <span class="pw pw-remarkable">Remarkable People</span><span class="pw pw-tfts">Think Fast Talk Smart</span><span class="pw pw-eof">Entrepreneurs on Fire</span><span class="pw pw-success">Success Story</span><span class="pw pw-earn">Earn &amp; Invest</span><span class="pw pw-superwomen">Super Women</span><span class="pw pw-toi">Times of Israel</span><span class="pw pw-inman">Inman</span><span class="pw pw-thrive">Thrive Global</span>
+      <span class="pw pw-remarkable">Remarkable People</span><span class="pw pw-tfts">Think Fast Talk Smart</span><span class="pw pw-eof">Entrepreneurs on Fire</span><span class="pw pw-success">Success Story</span><span class="pw pw-earn">Earn &amp; Invest</span><span class="pw pw-superwomen">Super Women</span><span class="pw pw-toi">Times of Israel</span><span class="pw pw-inman">Inman</span><span class="pw pw-thrive">Thrive Global</span>
     </div>
   </div>
 </section>
