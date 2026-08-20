@@ -170,10 +170,10 @@
   .brand-name b{color:var(--brass-bright); font-weight:500;}
   .navlinks{display:flex; gap:32px; align-items:center;}
   .navlinks a:not(.cta){
-    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--muted); transition:color .2s ease;
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--cream); opacity:.85; transition:opacity .2s ease, color .2s ease;
   }
-  .navlinks a:not(.cta):hover{color:var(--cream);}
+  .navlinks a:not(.cta):hover{color:var(--brass-bright); opacity:1;}
   .navlinks a.cta{
     color:var(--ink); background:var(--brass); padding:10px 18px; font-family:'JetBrains Mono',monospace;
     font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; position:relative; overflow:hidden; z-index:1;
@@ -502,13 +502,12 @@
   <div class="wrap">
     <nav>
       <a href="index.html#top" class="brand">
-        <img src="images/leap-signature-logo.png" alt="Leap Academy mark">
         <span class="brand-name">ILANA <b>GOLAN</b></span>
       </a>
       <div class="navlinks" id="navLinks">
         <a href="index.html#ventures" class="u-link">Ventures</a>
-        <a href="#timeline" class="u-link">Timeline</a>
-        <a href="https://www.leapacademy.com/podcast" target="_blank" rel="noopener" class="u-link">Podcast</a>
+        <a href="#timeline" class="u-link">Ilana's Story</a>
+        <a href="https://www.leapacademy.com/podcast-1" target="_blank" rel="noopener" class="u-link">Podcast</a>
         <a href="publishing.html#top" class="u-link">Publishing</a>
         <a href="speaking.html" class="u-link">Speaking</a>
         <a href="speaking.html#book" class="cta">Speaker Enquiries</a>
@@ -697,11 +696,45 @@
     </div>
   </div>
 </div>
+
+<section class="section enquiries" id="enquiries" style="background-image:linear-gradient(180deg, rgba(10,10,10,0.88), rgba(10,10,10,0.97)), url('images/nasdaq.jpg');">
+  <div class="wrap enq-inner">
+    <div class="enq-copy rv">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Let's Talk</h2>
+      <p>Whether it's speaking, publishing, podcast guesting, or press — Ilana's team will follow up within 48 hours.</p>
+      <div class="email-line">Prefer email? <a href="mailto:info@ilanagolan.com">info@ilanagolan.com</a></div>
+    </div>
+    <form class="enq-form rv" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent — thank you ✓';">
+      <div class="field-row">
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Jane Smith" required></div>
+        <div class="field"><label for="org">Organization</label><input id="org" type="text" placeholder="Company"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com" required></div>
+        <div class="field"><label for="etype">Enquiry type</label>
+          <select id="etype">
+            <option>Speaking &amp; Business Enquiries</option>
+            <option>PR &amp; Podcast Bookings</option>
+            <option>Coaching &amp; Consulting Requests</option>
+            <option>Publishing Application</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4" placeholder="Tell us a bit about what you're looking for..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit Enquiry →</button>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="brand">
-        <img src="images/leap-signature-logo.png" alt="Leap Academy mark" style="height:24px; filter:invert(1) brightness(1.6);">
         <span class="brand-name">ILANA <b>GOLAN</b></span>
       </div>
       <div class="foot-links">
@@ -718,7 +751,6 @@
     <hr class="divider">
     <div class="foot-bottom" style="margin-top:26px;">
       <span>© Golan Ventures, Inc. — All Rights Reserved.</span>
-      <span>PROTOTYPE — for review only</span>
     </div>
   </div>
 </footer>
